@@ -166,8 +166,26 @@ async function start() {
   }
   function follow(href) {
     if (href.startsWith('#page:')) { book.goToPage(+href.slice(6)); if (isSmall()) { rig.focus = (+href.slice(6)) % 2 === 0 ? 1 : -1; setMode(rig.mode); } return; }
-    if (href.startsWith('mailto:')) { location.href = href; return; }
+    if (href.startsWith('mailto:')) { copyEmail(href); return; }
     window.open(href, '_blank', 'noopener');
+  }
+
+  // Email links copy the address instead of relying on a mail app being set up.
+  let toastTimer = 0;
+  function showToast(html) {
+    const t = $('toast'); t.innerHTML = html; t.classList.add('show');
+    clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove('show'), 4000);
+  }
+  async function copyEmail(href) {
+    const addr = href.slice(7).split('?')[0];
+    let ok = false;
+    try { await navigator.clipboard.writeText(addr); ok = true; } catch {
+      const ta = document.createElement('textarea'); ta.value = addr; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      try { ok = document.execCommand('copy'); } catch {}
+      ta.remove();
+    }
+    showToast((ok ? '✓ copied <b>' + addr + '</b>' : '<b>' + addr + '</b>') + '<a href="' + href + '">open mail app</a>');
   }
 
   // ---------------- pointer: click, drag-to-flip, hover ----------------

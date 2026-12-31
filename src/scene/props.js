@@ -153,7 +153,7 @@ export function buildProps(scene, renderer) {
     return obj;
   };
 
-  place(mug(renderer), { x: 3.05, z: -1.05, rotY: -0.3, prop: { href: C.EMAIL, label: 'email me ✉' } });
+  place(mug(renderer), { x: 3.05, z: -1.05, rotY: -0.3, prop: { href: C.EMAIL, label: 'copy email ✉' } });
   place(stickyNote(renderer), { x: -3.0, z: 1.05, rotY: 0.16, prop: { href: C.RESUME, label: 'open resume.pdf ↓' } });
   place(businessCard(renderer), { x: -3.05, z: -0.85, rotY: -0.22, prop: { href: C.LINKEDIN, label: 'LinkedIn ↗' } });
   place(pen(), { x: 3.0, z: 0.95, rotY: 0.75 });
